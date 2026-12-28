@@ -75,7 +75,7 @@ namespace Landis.Library.PnETCohorts
                         float frad_slope = (frad_adj_int * 2) - 1;
                         adjFrad = 1 - frad_adj_int + frad * frad_slope;
                     }
-                    float PressureHead = hydrology.PressureHeadTable.CalculateWaterContent(hydrology.Water, ecoregion.SoilType);
+                    float PressureHead = hydrology.PressureHeadTable.CalculateWaterPressure(hydrology.Water, ecoregion.SoilType);
                     float fwater = (float)Math.Min(1.0, Math.Pow(Cohort.ComputeFWater(species.H1, species.H2, species.H3, species.H4, PressureHead), 2) / Math.Pow(species.EstMoist, 2));
                     float pest = (float) Math.Min(1.0, adjFrad * fwater);
                     estabDict[species] = pest;
